@@ -1,19 +1,18 @@
 # RAG Citecheck
 
-![stack](https://img.shields.io/badge/stack-Python-b45309?style=flat-square) ![python](https://img.shields.io/badge/python-3.10-be185d?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-4b5563?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-2563eb?style=flat-square)
+| Field | Value |
+| --- | --- |
+| Category | model quality |
+| Command | `rag-citecheck` |
+| Inputs | `examples/eval.jsonl` |
+
+Deterministic citation and claim-support checks for RAG evaluation datasets. I keep it small because this kind of check is most useful when it can run beside the work, not after the work has already shipped.
+
+## Cover
 
 ![RAG Citecheck cover](assets/readme-cover.svg)
 
-Deterministic citation and claim-support checks for RAG evaluation datasets.
-
-## Use case
-
-- quick local checks around retrieval quality
-- small CI jobs where a readable report is enough
-- review workflows that need deterministic output
-- examples based on `examples/eval.jsonl`
-
-## Local setup
+## Run path
 
 ```bash
 git clone https://github.com/mertefekurt/rag-citecheck.git
@@ -21,19 +20,16 @@ cd rag-citecheck
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
-```
-
-## CLI
-
-```bash
 rag-citecheck examples/eval.jsonl
 ```
 
-## Quality check
+## Repository notes
 
-```bash
-python -m pip install -e ".[dev]"
-ruff check .
-pytest
-python -m rag_citecheck --help
+```text
+.github/        CI workflow
+examples/       sample inputs
+src/            package source
+tests/          test coverage
+.gitignore      project file
+pyproject.toml  package metadata
 ```
